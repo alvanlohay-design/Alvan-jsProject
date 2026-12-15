@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First DOM Project</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #eef2ff;
+            margin: 0;
+            padding: 30px;
+        }
+        .dashboard{
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        h1{
+            color: #4338ca;
+            text-align: center;
+        }
+        h2{
+            color: #2563eb;
+        }
+        .description{
+            text-align: center;
+            color: #555;
+        }
+        .subject,
+        .goal{
+            background-color: #eef2ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 8px 0;
+        }
+
+
+
+        button{
+            background-color: #4338ca;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover{
+            background-color: #312e81;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1 class="main" id="mainTitle" onclick="hide()">🌐 My Learning Dashboard 🌐</h1>
+        <p class="description">Welcome to my personal learning space.</p>
+        <h2>My Subjects 📚</h2>
+        <div class="sujects">
+            <p class="subject" id="subject1">Mathematics</p>
+            <p class="subject" id="subject2">Science</p>
+            <p class="subject" id="subject3">English</p>
+        </div>
+        <h2>My Learning Goals 🎯</h2>
+        <p class="goal">Learn something new every day</p>
+        <p class="goal">Complete my coding projects</p>
+        <p class="goal">Practise problem-solving</p>
+
+            <button id="updateButton" onclick="showText()">Update Dashboard</button>
+            <br>
+            <br>
+            <button id="check" onclick="checkPassword()">Confirm password</button>
+            <br>
+            <br>
+            <button id="" onclick="createButton()">Create Button</button>
+            <input type="text" name="" id="text" placeholder="Enter password🔑">
+            <br>
+            <br>
+            <div id="buttonContainer" onclick="hide()"></div>
+            <br>
+            <br>
+    </div>
+    <script src="Javascript.js"></script>
+    </body>
+</html>

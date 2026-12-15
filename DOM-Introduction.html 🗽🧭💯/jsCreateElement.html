@@ -1,0 +1,132 @@
+<!---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Element</title>
+    <style>
+        .container {
+            gap: 20px;
+            margin: 0 auto;
+            width: 90%;
+            padding: 20px;
+            height: 600px;
+            background-color:#333;  
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .box {
+            width: 400px;
+            height: 200px;
+            background-color: #3498db;
+            border-radius: 5px;
+        }
+        </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="box" id="box1"></div>
+        <div class="box" id="box2"></div>
+        <div class="box" id="box3"></div>
+    </div>
+
+    <script>
+        let container = document.getElementById("container");
+        let box4 = document.createElement("div"); // creates a new div element
+        box4.className = "box"; // sets the class of the new div element to "box"
+        box4.id = "box4"; // sets the id of the new div element to "box4"      
+        container.appendChild(box4); // appends the new div element to the container 
+        box4.textContent = "This is a new box created with createElement()."; // sets the text content of the new div element
+        container.style.flexWrap = "wrap"; // changes the flex wrap property of the container
+
+        box4.addEventListener("mouseover", function() {
+            box4.style.backgroundColor = "#e74c3c"; // changes the background color of the new div element when clicked
+        });
+
+        box4.addEventListener("mouseout", function() {
+            box4.style.backgroundColor = "green"; // changes the background color of the new div element when clicked
+        }); 
+
+         
+    </script>
+</body>
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatElement</title>
+    <style>
+        .container {
+            width: 90%;
+            padding: 20px;
+            height: 400px;
+            background-color: #333;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .box {
+            width: 200px;
+            height: 200px;
+            background-color: #3498db;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="container">
+        <div class="box" id="box1"></div>
+        <div class="box" id="box2"></div>
+        <div class="box" id="box3"></div>
+        <div class="box" id="box4"></div>
+    </div>
+    <script>
+        box1 = document.getElementById("box1")
+        box1.addEventListener("mouseover", function () {
+            box1.style.display = "none";
+        });
+        box1.addEventListener("mouseout", function () {
+            box1.style.backgroundColor = "blue";
+            box1.style.display = "block";
+        });
+
+        box2 = document.getElementById("box2")
+        box2.addEventListener("mouseover", function () {
+            box2.style.display = "none";
+        });
+        box2.addEventListener("mouseout", function () {
+            box2.style.backgroundColor = "blue";
+            box2.style.display = "block";
+        });
+
+        box3 = document.getElementById("box3")
+        box3.addEventListener("mouseover", function () {
+            box3.style.display = "none";
+        });
+        box3.addEventListener("mouseout", function () {
+            box3.style.backgroundColor = "blue";
+            box3.style.display = "block";
+        });
+
+        box4 = document.getElementById("box4")
+        box4.addEventListener("mouseover", function () {
+            box4.style.display = "none";
+        });
+        box4.addEventListener("mouseout", function () {
+            box4.style.backgroundColor = "blue";
+            box4.style.display = "block";
+        });
+    </script>
+</body>
+
+</html>

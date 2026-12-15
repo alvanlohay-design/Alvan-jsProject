@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p class="message">Iam Learning DOM.</p>
+    <p class="message">I love programming!</p>
+    <p class="message">Javascript is interesting!</p>
+    <p class="message">I enjoy learning new technologies.</p>
+    <script>
+        let paragraph= document.querySelectorAll(".message");
+        /*
+        paragraph[0].style.color = "red";
+        paragraph[1].style.color = "blue";
+        paragraph[2].style.color = "green";
+        paragraph[3].style.color = "orange";
+        */
+         for(let i=0; i<paragraph.length; i++){
+            paragraph[i].style.color = "purple";
+         }
+    </script>
+</body>
+</html>

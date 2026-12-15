@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatElement()</title>
+    <style>
+        h1{
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container{
+            display: flex;
+            margin: 30px 20px;
+            width: 70%;
+            height: 70vh;
+            margin: 0 auto;
+            background-color: salmon;
+            margin-top: 50px;
+            border-radius: 20px;
+            margin-bottom: 70px;
+            color: rgb(24, 23, 23);
+            text-align: center;
+        }
+        .box{
+            width: 100px;
+            height: 100px;
+            background-color: #3498db;
+            margin-left: 90px;
+            border-radius: 5px;
+            margin-top: 90px;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            font-size: 14px;
+            padding-bottom: 20px;
+        }
+        .box p{
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            font-size: 13px;
+        }
+        .box:hover{
+            background-color: lightgreen;
+            box-shadow: 2px 10px 50px gray;
+        }
+    </style>
+</head>
+
+<body>
+    <!--<p>Creating Element with creatElement</p>-->
+
+    <h1>Create Element with creatElement()</h1>
+    <p>Click the button to Creat a new pragraph.</p>
+     <h1>This is a biggest container</h1>
+    <div class="container" id="container">
+        <div class="box" id="name" onclick="changeColor()">
+            <h1>Box1</h1>
+            <p>Welcome to box1</p>
+        </div>
+        <div class="box" id="text" onclick="changeText()"">
+            <h1>Box2</h1>
+            <p>Welcome to box2</p>
+        </div>
+        <div class="box" id="div" onclick="changeDiv()">
+            <h1>Box3</h1>
+            <p>Welcome to box3</p>
+        </div>
+        <div class="box" id="class" onclick="changeClass()">
+            <h1>Box4</h1>
+            <p>Welcome to box4</p>
+        </div>
+        <br>
+        <br>
+    </div>
+
+    <!--document.creatElement("")-->
+    <script>
+        /*
+        document.createElement("p"); // creates a new paragraph element
+        document.createElement("h1"); // creates a new heading element
+        let paragraph = document.createElement("p"); // creates a new paragraph element and assigns it to a variable
+        paragraph.textContent = "This is a new paragraph created with createElement()."; 
+        
+        // appendChild() method is used to add the new element to the DOM
+        document.body.appendChild(paragraph); // appends the new paragraph to the body of
+        //  the
+        let photo = document.createElement("img"); // creates a new image element
+        photo.src = "https://images.stockcake.com/public/8/3/4/83470723-1375-4503-ad98-0f2f996470bc_large/city-night-view-stockcake.jpg"; // sets the source of the
+        document.body.appendChild(photo); // appends the new image to the body of the
+        */
+    
+        document.createElement("p");
+        document.createElement("h1");
+        let paragraph = document.createElement("p");
+        paragraph.textContent = "This is new paragraph created with creatElement()";
+        document.body.appendChild(paragraph);
+        let photo = document.createElement("img");
+        photo.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgmyaluKX1fM5XDhTgLOwiL29Wrs2fqT3qVTsifg3onw&s=10";
+        photo.alt="My image is not loading";
+        document.body.appendChild(photo);
+
+        let ul = document.createElement("a");
+        ul.href = "https://google.com";
+        ul.textContent= "Visit google";
+        document.body.appendChild(ul);
+
+        let iframe = document.createElement("iframe");
+        iframe.src = "https://tiger-store-fawn.vercel.app";
+        iframe.style.width = "70%";
+        iframe.style.height = "90vh";
+        iframe.style.marginLeft =  "10%"
+        document.body.appendChild(iframe);
+
+        let list = document.createElement("ul");
+        document.body.appendChild(list);
+        let language1 = document.createElement("li");
+        language1.textContent = "Javascript";
+        list.appendChild(language1);
+
+        let language2 = document.createElement("li");
+        language2.textContent = "HTML";
+        list.appendChild(language2);
+
+        let language3 = document.createElement("li");
+        language3.textContent = "CSS";
+        list.appendChild(language3);
+
+        let language4 = document.createElement("li");
+        language4.textContent = "Python";
+        list.appendChild(language4);
+
+        let language5 = document.createElement("li");
+        language5.textContent = "JAVA";
+        list.appendChild(language6);
+
+        let language6 = document.createElement("li");
+        language6.textContent = "C++";
+        list.appendChild(language6);
+
+        
+      let container=document.getElementById("container");
+      let box5=document.createElement("div");
+      box5.className="box";
+      container.appendChild(box5);
+      box5
+       
+        div.addEventListener("click", function ()
+         {
+            btn.style.backgroundColor = "orange"
+        });
+       
+        // Function changeColor
+        
+        function changeColor(){
+            alert("You have clicked me");
+            document.getElementById("name").textContent = "🎉congratulations your have  succeed to place the div";;
+        }
+        function changeText(){
+           alert("You have clicked me");
+            document.getElementById("text").textContent = "🎉congratulations your have  succeed to place the div";;
+        }
+        function changeDiv(){
+            alert("You have clicked me");
+            document.getElementById("div").textContent = "🎉congratulations your have  succeed to place the div";;
+        }
+        function changeClass(){
+            alert("You have clicked me");
+            document.getElementById("class").textContent = "🎉congratulations your have  succeed to place the div";;
+        }
+    </script>
+</body>
+
+</html>

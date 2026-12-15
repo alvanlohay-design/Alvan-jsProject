@@ -1,0 +1,135 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javascript method</title>
+</head>
+<body>
+    <h1>Welcome to my website</h1>
+    <input type="text" name="userInput" id="userInput" placeholder="Enter something here">
+    <button onclick="changeText()">Display Text</button>
+    <h2 class="result"></h2>
+
+    <script>
+        // Change Text
+        function changeText(){
+            let userInput = document.getElementById("userInput").value;
+            document.querySelector(".result").textContent = userInput;
+            
+        }
+    </script>
+
+
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment</title>
+    <style>
+        h1{
+            color: rgb(65, 37, 189);
+            font-size: 40px;
+            text-align: center;
+        }
+        h2{
+            color: rgb(189, 37, 141);
+            font-size: 20px;
+            text-align: center;
+
+        }
+        p{
+            color: rgb(42, 189, 37);
+            font-size: 20px;
+            text-align: center;
+        }
+        button{
+            margin: 0 auto;
+            width: 70%;
+            height: 50px;
+            background-color: rgb(76, 76, 180);
+            color: white;
+            margin-left: 90px;
+            margin-bottom: 30px;
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>My learning website</h1>
+    <h2 id="name">Welcome programer</h2>
+    <p>HTML create wepage structure</p>
+    <p>CSS make wepage buitifull</p>
+    <p>JAVASCRIPT makes wepage Enteractive</p>
+    <p>Iam learning DOM manipulation</p>
+    <button onclick="changeName()">Change Name</button>
+    <button>Chage headings</button>
+    <button>Chage Text Size</button>
+
+
+    <script>
+        function changeName(){
+            document.getElementsByTagName("name").textContent="My age is 9";
+        }
+        function changeColor(){
+            document.getElementById("name").style.color = "blue";
+        }
+    </script>
+</body>
+</html>
+
+
+<!--
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alert in DOM</title>
+</head>
+<body>
+    <form action="" method="get">
+        <input type="text" name="name" id="name" placeholder="Enter your name">
+        <button type="submit">Submit</button>
+        <h1></h1>
+
+    </form>
+    <script>
+        console.log
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the form from submitting
+            const nameInput = document.getElementById('name');
+            const name = nameInput.value.trim();
+            if (name) {
+                alert(`Hello, ${name}! Welcome to the DOM world.`);
+            } else {
+                alert('Please enter your name.');
+            }
+        });
+    </script>
+    
+    <!--
+    <script>
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the form from submitting
+            const nameInput = document.getElementById('name');
+            const name = nameInput.value.trim();
+            if (name) {
+                alert(`Hello, ${name}! Welcome to the DOM world.`);
+            } else {
+                alert('Please enter your name.');
+            }
+        });
+    </script>
+    -->
+</body>
+</html>

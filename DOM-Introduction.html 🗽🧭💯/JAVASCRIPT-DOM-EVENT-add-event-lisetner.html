@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Click the button below to see the event listerner in action!</h1>
+        <button id="btn">Click Me</button>
+    </div>
+    <hr>
+    <hr>
+    <div class="inputBoxContainer">
+        <input type="text" name="inputBox" id="inputBox" placeholder="Type something...">
+    </div>
+
+
+    <div class="keybordcontainer">
+        <input type="text" name="keybordInput" id="keyBordInput" placeholder="Press any key...">
+        <h1 id="keyMessage">Your key will Appear Here</h1>
+    </div>
+    <script>
+
+        let button = document.querySelector("#btn");
+        button.addEventListener("click", function () {
+            alert("Hellow you clicked me");
+        });
+
+        button.style.backgroundColor = "lightblue"
+        button.style.width = "60%";
+        button.style.height = "5vh";
+        button.style.border = "2px solid tomato";
+        button.style.borderRadius = "15px";
+        button.style.padding = "10px 20px";
+
+        button.addEventListener("mouseout", function () {
+            button.style.width = "40%";
+            button.style.height = "40px";
+        });
+
+        button.addEventListener("mouseover", function () {
+            button.style.width = "60%";
+            button.style.height = "5vh";
+        })
+
+        let inputBox = document.querySelector("#inputBox");
+        inputBox.addEventListener("focus", function () {
+            inputBox.style.backgroundColor = "blue";
+        });
+        inputBox.addEventListener("mouseover", function () {
+            inputBox.style.backgroundColor = "yellow";
+        });
+        inputBox.addEventListener("mouseout", function () {
+            inputBox.style.backgroundColor = "lightgray";
+        });
+
+
+        let keyBordInput = document.querySelector("#keyBordInput");
+        let keyMessage = document.querySelector("#keyMessage");
+
+        keyBordInput.addEventListener("keydown", function (event) {
+            keyMessage.textContent = "You pressed " + event.key;
+        });
+    </script>
+</body>
+
+</html>

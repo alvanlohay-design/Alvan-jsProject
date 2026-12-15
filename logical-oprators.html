@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Adventure Game</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background: radial-gradient(circle at top, #2c4568, #101827 65%);
+            color: #f4f7fb;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .wrap{
+            width: min(900px, 100%);
+            margin: auto;
+            padding: 40px 20px;
+        }
+        header{
+            text-align: center;
+            padding: 15px 5px;
+        }
+        .badge{
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background-color: #314765;
+            color: #ffd166;
+            font-size: 0.9rem;
+        }
+        h1{
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin: 15px 0 8px;
+        }
+        header p, #story{
+            color: #bdc9d9;
+            line-height: 1.7; /* Fixed from 1.7px */
+        }
+        .start{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .panel{
+            background-color: #1d2940;
+            border: 1px solid #405571;
+            border-radius: 16px;
+            padding: clamp(18px, 4vw, 30px);
+        }
+        small{
+            display: block;
+            color: #bdc9d9;
+        }
+        strong{
+            display: block;
+            font-size: 1.4rem;
+            margin-top: 5px;
+        }
+        .scene{
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+        h2{
+            margin-bottom: 10px;
+        }
+        .feedback{
+            color: #4ade80; /* Brighter green for dark mode */
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+        .meter{
+            height: 8px;
+            background-color: #0e1726;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .progress{
+            height: 100%;
+            width: 0%;
+            background-color: #ffd166;
+            transition: width 0.3s ease;
+        }
+        .choices {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .inventory {
+            margin-top: 15px;
+            color: #ffd166;
+        }
+        .footer{
+            text-align: center;
+            padding: 20px 5px;
+            color: #bdc9d9;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <span class="badge">JavaScript Learning Game</span>
+            <h1>🔑 Mystery Adventure</h1>
+            <p>Make clever choices, solve challenges, collect useful items, and discover whether you can reach the hidden treasure.</p>
+        </header>
+       
+        <section class="start">
+            <div class="panel">
+                <small>Score</small>
+                <strong id="score">0</strong>
+            </div>
+            <div class="panel">
+                <small>Energy</small>
+                <strong id="energy">3</strong>
+            </div>
+            <div class="panel">
+                <small>Stage</small>
+                <strong id="stage">1/7</strong>
+            </div>
+        </section>
+
+
+        <main class="panel">
+            <div class="scene">🌲</div>
+            <h2 id="title">The Forest Gate</h2>
+            <div id="story">Your adventure is ready. Choose your path wisely to begin.</div>
+            <div class="feedback" id="feedback"></div>
+            <div class="choices" id="choices"></div>
+            <div class="inventory" id="inventory"></div>
+            <div class="meter">
+                <div class="progress" id="progress"></div>
+            </div>
+        </main>
+
+
+        <div class="footer">Tip: Different decisions use different JavaScript conditions. Try a path!</div>
+    </div>
+   
+    <script>
+// 1. Separate Variables for Game State
+let score = 0;
+let energy = 3;
+let stage = 1;
+let hasBrassKey = false;
+let hasGoldPouch = false;
+
+
+// 2. DOM Elements (Connecting HTML to JavaScript)
+const scoreEl = document.getElementById("score");
+const energyEl = document.getElementById("energy");
+const stageEl = document.getElementById("stage");
+const sceneEl = document.querySelector(".scene");
+const titleEl = document.getElementById("title");
+const storyEl = document.getElementById("story");
+const feedbackEl = document.getElementById("feedback");
+const choicesEl = document.getElementById("choices");
+const inventoryEl = document.getElementById("inventory");
+const progressEl = document.getElementById("progress");
+
+
+// 3. Start the game at the first scene
+showScene("start");
+
+
+// 4. Main Function to Control Scenes and Conditions
+function showScene(sceneName) {
+    // Clear old choices and feedback each time the scene changes
+    choicesEl.innerHTML = "";
+    feedbackEl.textContent = "";
+
+
+    // --- SCENE 1: THE FOREST GATE ---
+    if (sceneName === "start") {
+        sceneEl.textContent = "🌲";
+        titleEl.textContent = "The Forest Gate";
+        storyEl.textContent = "You stand before a dense, mysterious forest. An old wooden sign creaks in the warning travelers of hidden traps.";
+        stage = 1;
+
+
+        createChoice("Take the bright, sunny path", () => {
+            score += 10;
+            showScene("sunnyPath");
+        });
+
+
+        createChoice("Enter the dark, narrow trail", () => {
+            score += 20;
+            energy -= 1;
+            showScene("darkTrail");
+        });
+
+
+        createChoice("Search the bushes near the gate", () => {
+            score += 15;
+            showScene("bushSearch");
+        });
+    }
+
+
+    // --- SCENE 2A: SUNNY MEADOW ---
+    else if (sceneName === "sunnyPath") {
+        sceneEl.textContent = "☀️";
+        titleEl.textContent = "The Sunny Meadow";
+        storyEl.textContent = "You walk down a peaceful path filled with wildflowers. You find a shiny brass key resting on a stone bench!";
+        stage = 2;
+
+
+        createChoice("Pick up the brass key and move deeper", () => {
+            score += 25;
+            hasBrassKey = true;
+            feedbackEl.textContent = "You acquired: Brass Key!";
+            showScene("river");
+        });
+
+
+        createChoice("Ignore the key and keep walking", () => {
+            score += 10;
+            showScene("river");
+        });
+    }
+
+
+    // --- SCENE 2B: DARK TRAIL ---
+    else if (sceneName === "darkTrail") {
+        sceneEl.textContent = "🦇";
+        titleEl.textContent = "The Shadowy Woods";
+        storyEl.textContent = "It's freezing here. Bats flutter overhead, and you burn some energy navigating tangled roots.";
+        stage = 2;
+
+
+        createChoice("Push forward carefully", () => {
+            score += 30;
+            energy -= 1;
+            showScene("river");
+        });
+
+
+        createChoice("Turn back to safety", () => {
+            energy -= 1;
+            showScene("start");
+        });
+    }
+
+
+    // --- SCENE 2C: BUSH SEARCH ---
+    else if (sceneName === "bushSearch") {
+        sceneEl.textContent = "🌿";
+        titleEl.textContent = "Hidden Thicket";
+        storyEl.textContent = "You rustle through the leaves and discover an old leather pouch with some gold coins inside!";
+        stage = 2;
+
+
+        createChoice("Take the pouch and head to the trail", () => {
+            score += 35;
+            hasGoldPouch = true;
+            feedbackEl.textContent = "You acquired: Gold Pouch!";
+            showScene("river");
+        });
+    }
+
+
+    // --- SCENE 3: THE RIVER ---
+    else if (sceneName === "river") {
+        sceneEl.textContent = "🌊";
+        titleEl.textContent = "The Whispering River";
+        storyEl.textContent = "A rushing river blocks your path. There is a broken bridge and a small wooden boat tied to a post.";
+        stage = 3;
+
+
+        // JavaScript condition: Check if energy is high enough to swim
+        let swimBtn = createChoice("Try to swim across (Costs 2 Energy)", () => {
+            score += 15;
+            energy -= 2;
+            showScene("cave");
+        });
+        if (energy < 2) {
+            swimBtn.disabled = true;
+            swimBtn.style.opacity = "0.5";
+            swimBtn.title = "Not enough energy!";
+        }
+
+
+        createChoice("Use the wooden boat safely", () => {
+            score += 30;
+            showScene("cave");
+        });
+    }
+
+
+    // --- SCENE 4: THE CAVE (FINAL) ---
+    else if (sceneName === "cave") {
+        sceneEl.textContent = "⛰️";
+        titleEl.textContent = "The Treasure Cave";
+        storyEl.textContent = "You've made it to the final destination! A massive stone door with a keyhole blocks the hidden treasure room.";
+        stage = 4;
+
+
+        // JavaScript condition: Check if player has the Brass Key
+        let doorBtn = createChoice("Open the door with your Brass Key", () => {
+            score += 50;
+            showScene("win");
+        });
+        if (!hasBrassKey) {
+            doorBtn.disabled = true;
+            doorBtn.style.opacity = "0.5";
+            doorBtn.title = "You need the Brass Key!";
+        }
+
+
+        createChoice("Try to force the heavy door open", () => {
+            energy -= 3;
+            showScene("gameOver");
+        });
+    }
+
+
+    // --- WIN SCENE ---
+    else if (sceneName === "win") {
+        sceneEl.textContent = "🏆";
+        titleEl.textContent = "Victory!";
+        storyEl.textContent = "The door clicks open, revealing glittering gold and ancient artifacts! You successfully completed your adventure!";
+        stage = 4;
+
+
+        createChoice("Play Again", () => {
+            resetGame();
+            showScene("start");
+        });
+    }
+
+
+    // --- GAME OVER SCENE ---
+    else if (sceneName === "gameOver") {
+        sceneEl.textContent = "💀";
+        titleEl.textContent = "Out of Energy...";
+        storyEl.textContent = "You pushed yourself too hard and ran out of energy. The adventure ends here.";
+
+
+        createChoice("Try Again", () => {
+            resetGame();
+            showScene("start");
+        });
+    }
+
+
+    // Check if energy dropped to 0 or below during regular play
+    if (energy <= 0 && sceneName !== "gameOver" && sceneName !== "win") {
+        showScene("gameOver");
+        return;
+    }
+
+
+    // Update HTML Stats on Screen
+    scoreEl.textContent = score;
+    energyEl.textContent = energy;
+    stageEl.textContent = `${stage}/4`;
+
+
+    // Update Progress Bar (out of 4 stages)
+    let progressPercent = (stage / 4) * 100;
+    progressEl.style.width = `${progressPercent}%`;
+
+
+    // Update Inventory Display text
+    let inventoryList = [];
+    if (hasBrassKey) inventoryList.push("Brass Key 🔑");
+    if (hasGoldPouch) inventoryList.push("Gold Pouch 💰");
+
+
+    if (inventoryList.length > 0) {
+        inventoryEl.textContent = `Inventory: ${inventoryList.join(", ")}`;
+    } else {
+        inventoryEl.textContent = "Inventory: Empty";
+    }
+}
+
+
+// 5. Helper function to create choice buttons easily
+function createChoice(text, actionFunction) {
+    let btn = document.createElement("button");
+    btn.textContent = text;
+   
+    // Style the button to match your dark theme
+    btn.style.cssText = `
+        background-color: #314765;
+        color: #f4f7fb;
+        border: 1px solid #405571;
+        padding: 12px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        text-align: left;
+        font-size: 1rem;
+        transition: background 0.2s;
+        width: 100%;
+    `;
+   
+    btn.onmouseover = () => btn.style.backgroundColor = "#3d587d";
+    btn.onmouseout = () => btn.style.backgroundColor = "#314765";
+
+
+    // Run the passed function when clicked
+    btn.onclick = actionFunction;
+
+
+    choicesEl.appendChild(btn);
+    return btn;
+}
+
+
+// 6. Reset Game Function
+function resetGame() {
+    score = 0;
+    energy = 3;
+    stage = 1;
+    hasBrassKey = false;
+    hasGoldPouch = false;
+}
+
+
+     </script>
+</body>
+</html>
+
+
+

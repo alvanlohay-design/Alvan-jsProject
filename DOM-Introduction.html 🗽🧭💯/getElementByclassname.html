@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>get Element By ClassName</title>
+</head>
+<body>
+    <h1>My color changeColor</h1>
+    <p class="text"></p>
+    <p class="text">Javascript makes websites interactive</p>
+    <p class="text">Iam learning DOM marnipulation</p>
+    <p class="text">Programming is exciting!</p>
+    <p class="text">I will become a great Programmer</p>
+
+
+    <button onclick="changeColorToRed()">Change Color to red</button>
+    <br>
+    <br>
+    <button onclick="changeColorToBlue()">Change Color to blue</button>
+    <br>
+    <br>
+    <button onclick="changeColorToGreen()">Change Color to green</button>
+    <script>
+        console.log="hellow word"
+        let element = document.getElementsByClassName("text");
+        function changeColorToRed() {
+            for(let i = 0; i < element.length; i++){
+                element[i].style.color = "red"
+            }
+        }
+        function changeColorToBlue() {
+            for(let i = 0; i < element.length; i++){
+                element[i].style.color = "blue"
+            }
+        }
+        function changeColorToGreen() {
+            for(let i = 0; i < element.length; i++){
+                element[i].style.color = "green"
+            }
+        }
+    </script>
+</body>
+</html>

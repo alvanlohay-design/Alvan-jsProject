@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let player={
+            name:"",
+            age:0,
+            score:0,
+            level:1,
+            health:100,
+            country:""
+        }
+        player.name=prompt("Enter your player name:");
+        player.age=Number(prompt("Enter your player age"));
+        player.country=prompt("which country are you from:");
+        player.name=prompt("Enter your player name:");
+
+        function showProfile(){
+                alert(
+                    "PLAYER PROFILE \n"+
+                    "Name:"+player.name + "\n"+
+                    "Age:"+player.age + "\n"+
+                    "Country:"+player.country + "\n"+
+                    "Score:"+player.score +"\n" +
+                    "Level:"+player.level + "\n" +
+                    "Health:"+player.health
+                );
+             }
+
+             function earnPoints(){
+                player.score+=50;
+                alert("Congratulation you earned 50 pionts");
+                alert("Your new score is " + player.score);
+             }
+
+             function levelUp(){
+                if (player.score >= 100){
+                    player.level+=1;
+                    player.score-=100;
+                    alert("Congratulation you have reached level "+player.level);
+                }else{
+                    alert("You need atleast 100 points to level up.");
+                }
+             }
+
+             function restoreHealth(){
+                player.health=100;
+                alert("Your health has been restored to 100.");
+             }
+
+
+
+
+
+        let choice="";
+        while (choice !=="5"){
+            choice = prompt(
+                "PLAYER ADVANTURE \n\n"+
+                "1. View player profile\n"+
+                "2.Earn points\n"+
+                "3. Lavel Up\n"+
+                "4. Restore Health\n"+
+                "5. Exit Game\n"+
+                "Enter your choice:"
+            );
+            if(choice === "1"){
+                showProfile();
+            }else if(choice === "2"){
+                earnPoints();
+            }else if(choice === "3"){
+                levelUp();
+            }else if(choice === "4"){
+                restoreHealth();
+            }else if(choice === "5"){
+                alert("Thank you for playing ," + player.name + "!");
+            }else{
+                alert("Invalid choice.Please try again");
+            }
+        }
+    </script>
+</body>
+</html>

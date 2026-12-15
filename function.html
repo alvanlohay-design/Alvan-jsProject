@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>function</title>
+</head>
+<body>
+    <h1>My first day learning function in javascript</h1>
+    <p id="color">My name is Alvan</p>
+    <p id="text">I like learning coding</p>
+    <button id="color" onclick="changeColor()">changeColor</button>
+    <button id="text" onclick="changeText()">changeText</button>
+    <script>
+        // Function changeColor
+        function changeColor(){
+            document.getElementById("color").style.color = "red";
+        }
+        // Change text
+        function changeText(){
+            document.getElementById("text").textContent = "Alvan";
+        }
+    </script>
+</body>
+</html>

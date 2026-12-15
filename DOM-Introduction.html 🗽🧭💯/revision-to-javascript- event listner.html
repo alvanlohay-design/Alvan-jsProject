@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revision to addEventListener</title>
+</head>
+
+<body>
+    <div class="container">
+        <button id="btn">Click Me</button>
+        <h1 id="text">Revision to Javascript addEventListener..</h1>
+        <button id="pressed">Show prompt</button>
+        <h1 id="shownPrompt"></h1>
+    </div>
+    <script>
+        let fromPrompt = prompt("Enter the text here");
+
+        let shownPrompt = document.querySelector("#showPrompt");
+
+        let pressed = document.getElementById("pressed");
+
+        pressed.addEventListener("click", function () {
+            shownPrompt.textContent = fromPrompt.value;
+        });
+
+        let button = document.getElementById("btn");
+        button.addEventListener("click", function () {
+            alert("Welcome again!");
+            btn.style.backgroundColor = "orange"
+        });
+        button.addEventListener("mouseout", function () {
+            document.getElementById("btn").textContent = "Welcome Again users";
+
+        });
+        let container = document.getElementsByClassName("container")[0];
+        container.style.width = "80%";
+        container.style.height = "50vh";
+        container.style.backgroundColor = "lightblue";
+        container.style.borderRadius = "5px";
+        container.style.fontSize = "20px"
+        container.style.color = "purple"
+        container.style.fontFamily = "arial"
+        container.style.textAlign = "center"
+
+        document.getElementById("btn");
+        btn.style.width = "40%";
+        btn.style.height = "10vh";
+        btn.style.backgroundColor = "lightpink";
+        btn.style.borderRadius = "5px";
+        btn.style.color = "white";
+        btn.style.border = "2px solid blue";
+        btn.style.fontSize = "20px";
+        btn.style.marginTop = "80px";
+        btn.style.marginLeft = "200px";
+
+
+        container.addEventListener("mouseover", function () {
+            container.style.backgroundColor = "tomato";
+        });
+
+        container.addEventListener("mouseout", function () {
+            container.style.backgroundColor = "lightblue";
+            document.getElementById("text").textContent = "🎉congratulations";
+            container.style.color = "white";
+        });
+    </script>
+</body>
+
+</html>

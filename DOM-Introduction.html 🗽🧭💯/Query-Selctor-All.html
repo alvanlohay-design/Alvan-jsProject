@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>querySelectorAll</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+    </div>
+
+
+
+    <script>
+        let container = document.getElementsByClassName("container")[0];
+        container.style.display = "flex";
+        container.style.flexWrap = "wrap";
+        container.style.justifyContent = "space-between";
+        container.style.alignItems = "center";
+        container.style.height = "100vh";
+        container.style.padding = "20px";
+        container.style.boxSizing = "border-box";
+        container.style.backgroundColor = "#000";
+
+        let boxes = document.querySelectorAll(".box");
+        for (let i = 0; i < boxes.length; i++) {
+            boxes[i].style.width = "30%";
+            boxes[i].style.height = "30%";
+            boxes[i].style.backgroundColor = "#fff"
+            boxes[i].style.marginBottom = "20px";
+            boxes[i].style.border = "2px solid blue";
+            boxes[i].style.borderRadius = "12px";
+            boxes[i].style.boxShadow = "2px 6px 60px grey";
+        }
+            boxes.forEach(function(box,index){
+                box.animate(
+                    [
+                        {
+                            backgroundColor:"blue",
+                            transform:"transleteY(0px) scale(1)",opacity:1
+                        },
+                         {
+                            backgroundColor:"orange",
+                            transform:"translateY(-50px) scale(1.1)",opacity:0.5
+                        },
+                        {
+                            backgroundColor:"red",
+                            transform:"transleteY(0px) scale(1)",opacity:1
+                        }
+                    ],
+                    {
+                        duration:1000,
+                        iterations:Infinity,
+                        delay:index*200,
+                        easing:"ease-in-out",
+                    }
+                );
+        });
+    </script>
+</body>
+
+</html>

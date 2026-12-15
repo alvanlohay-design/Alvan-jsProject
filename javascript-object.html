@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javascipt object</title>
+</head>
+<body>
+    <script>
+        /*
+        let student={
+            name:"John",
+            age:9,
+            grade:5,
+            score:90,
+            school:"Taifa foundation school",
+            isLearning:true
+        };
+        alert(student.name);
+        alert(student.age);
+        alert(student.grade);
+        alert(student.score);
+        alert(student.school);
+        alert(student.isLearning);
+        let player={
+            name:"Alex",
+            age:9,
+            game:undefined,
+            score:100,
+            level:1
+        };
+        alert(player.name);
+        alert(player.age);
+        alert(player.game);
+        alert(player.score);
+        alert(player.level);
+        */
+        let player={
+            name:"",
+            age:0,
+            score:0,
+            level:1,
+            health:100,
+            country:""
+        }
+        player.name=prompt("Enter your name.");
+        player.age=Number(prompt("Enter yor age"));
+        player.country=prompt("Which country are you from");
+        function showProfile(){
+            alert(
+                "Player Profile \n"+
+                "Name:"+player.name +"\n"+
+                "Age:"+player.age +"\n"+
+                "Country:"+player.country + "\n" +
+                "score:"+player.score + "\n" +
+                "level:"+player.level + "\n" +
+                "health:"+player.health
+            )
+        }
+        showProfile();
+    </script>
+</body>
+</html>

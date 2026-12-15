@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data types</title>
+</head>
+<body>
+    <script>
+        /*
+        let firstnumber =2;
+        let secondnumber =9;
+        let answer=firstnumber*secondnumber;
+        alert(typeof firstnumber);
+        
+
+        const playername="Nezha";
+        const playerage=20;
+        const playerscore=100;
+        const playerwon="true";
+        const playergame="undefined";
+        alert(playername);
+        alert(playerage);
+        alert(playerscore);
+        alert(playerwon);
+        alert(playergame);
+        */
+   
+      let shoppingList=[];
+function addItem(item){
+    shoppingList.push(item);
+}
+function showShoppingList(){
+    let message="Your shopping list:\n";
+    for(let i=0;i<shoppingList.length;i++){
+        message+=(i+1)+ "."+shoppingList[i]+"\n";
+    }
+    alert(message);
+    alert("You added "+shoppingList.length+" items to your shopping list.");
+}
+for(let i=0;i<5;i++){
+    let item=prompt("Enter an item to add to your shopping list:");
+    if(item!==null && item.trim()!==""){
+        addItem(item);
+    }
+}
+showShoppingList();
+    </script>
+</body>
+</html>

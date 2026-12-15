@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        body{
+            background-color: yellow;
+        }
+        .container{
+            background-color: blue;
+            color: whte;
+        }
+        @media(min-width: 768px){
+            body{
+                background-color: red;
+            }
+            .container{
+                background-color: grey;
+                color: white;
+            }
+        }
+        @media screen and (min-width: 1200px){
+            .container{
+                background-color: green;
+            }
+            .container p{
+                font-size: 3rem;
+                color: white;
+            }
+            body{
+                background-color: #e0e0e0;
+                color: #000;
+            }
+            .card{
+                background-color: grey;
+                color: green;
+            }
+        }
+            
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+        <p>This is simple paragraph in side the  a responsive container</p>
+        </div>
+    </div>
+</body>
+</html>

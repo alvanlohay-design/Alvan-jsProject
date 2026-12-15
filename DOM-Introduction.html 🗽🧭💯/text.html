@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="name">Alvan Sebastian</h1>
+    <button onclick="changeName()">Change Name</button>
+    <br>
+    <br>
+    <button onclick="changeColor()">Change color</button>
+
+    <script>
+        function changeName(){
+            document.getElementById("name").textContent="My age is 9";
+        }
+        function changeColor(){
+            document.getElementById("name").style.color="blue";
+        }
+    </script>
+</body>
+</html>

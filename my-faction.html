@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My fanction</title>
+</head>
+<body>
+    <button onclick="welcome()">Run my function</button>
+    <button onclick="Hellow()">Hellow</button>
+    <button onclick="sum()">Add</button>
+    <script>
+        function welcome(){
+            let name=prompt("What is your name");
+            alert("Welcome to javascript! "+name);
+        }
+        welcome();
+        function Hellow(){
+            alert("Hellow ,student!");
+        }
+        function sum(){
+            let firstnumber=Number(prompt("Enter your first number"));
+            let secondnumber=Number(prompt("Enter your second number"));
+            let answer=firstnumber+secondnumber;
+            alert("Your answer is "+answer);
+        }
+    </script>
+</body>
+</html>
